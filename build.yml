@@ -10,9 +10,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    timeout-minutes: 90
 
     steps:
-      - name: Checkout source code
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -26,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install dependencies
+      - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -41,7 +42,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install buildozer==1.5.0 Cython==0.29.36
 
-      - name: Build APK
+      - name: Build Android APK
         run: |
           yes | buildozer -v android debug
 
